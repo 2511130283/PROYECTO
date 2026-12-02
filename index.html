@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniFix | Gestión Universitaria</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LOGIN Y REGISTRO -->
+    <main id="pantallaLogin" class="auth-layout">
+        <section class="auth-presentacion">
+            <div class="marca">
+                <div class="marca-icono">U</div>
+                <span>UniFix</span>
+            </div>
+
+            <div class="presentacion-contenido">
+                <span class="etiqueta">PLATAFORMA UNIVERSITARIA</span>
+                <h1>Una universidad mejor comienza con una solución.</h1>
+                <p>Reporta incidencias, realiza seguimiento y contribuye a mejorar tus espacios universitarios.</p>
+                <div class="presentacion-puntos">
+                    <span>✓ Reportes organizados</span>
+                    <span>✓ Seguimiento en tiempo real</span>
+                    <span>✓ Gestión transparente</span>
+                </div>
+            </div>
+            <span class="copyright">UniFix © 2026</span>
+        </section>
+
+        <section class="auth-formulario">
+            <div class="auth-caja">
+
+                <!-- SELECCIÓN DE ACCESO -->
+                <div id="seleccionRol">
+                    <span class="etiqueta">BIENVENIDO A UNIFIX</span>
+                    <h2>¿Cómo deseas ingresar?</h2>
+                    <p class="texto-secundario">Selecciona el tipo de acceso que corresponde a tu cuenta.</p>
+
+                    <button type="button" class="boton-principal boton-completo" id="btnAccesoEstudiante">
+                        Ingresar como estudiante
+                    </button>
+
+                    <button type="button" class="boton-secundario boton-completo" id="btnAccesoAdministrador">
+                        Ingresar como administrador
+                    </button>
+                </div>
+
+                <!-- INICIAR SESIÓN -->
+                <div id="formularioLoginContenedor" class="oculto">
+                    <span class="etiqueta" id="etiquetaAcceso">ACCESO ESTUDIANTE</span>
+                    <h2 id="tituloAcceso">Iniciar sesión</h2>
+                    <p class="texto-secundario">Ingresa tus datos para acceder a UniFix.</p>
+
+                    <form id="formLogin">
+                        <label for="correoLogin">Correo electrónico</label>
+                        <input type="email" id="correoLogin" placeholder="tucorreo@universidad.edu" required>
+
+                        <label for="passwordLogin">Contraseña</label>
+                        <input type="password" id="passwordLogin" placeholder="Ingresa tu contraseña" required>
+
+                        <button class="boton-principal boton-completo" type="submit">Ingresar a UniFix</button>
+                    </form>
+
+                    <p class="texto-cambio oculto" id="opcionRegistro">
+                        ¿No tienes una cuenta?
+                        <button type="button" class="enlace" id="btnMostrarRegistro">Crear cuenta</button>
+                    </p>
+
+                    <p class="texto-cambio">
+                        <button type="button" class="enlace" id="btnVolverRoles">Volver a seleccionar acceso</button>
+                    </p>
+                </div>
+
+                <!-- REGISTRO DE ESTUDIANTES -->
+                <div id="formularioRegistroContenedor" class="oculto">
+                    <span class="etiqueta">ÚNETE A UNIFIX</span>
+                    <h2>Crear una cuenta</h2>
+                    <p class="texto-secundario">Regístrate como estudiante para utilizar la plataforma.</p>
+
+                    <form id="formRegistro">
+                        <label for="nombreRegistro">Nombre completo</label>
+                        <input type="text" id="nombreRegistro" placeholder="Tu nombre completo" required>
+
+                        <label for="correoRegistro">Correo electrónico</label>
+                        <input type="email" id="correoRegistro" placeholder="tucorreo@universidad.edu" required>
+
+                        <label for="passwordRegistro">Contraseña</label>
+                        <input type="password" id="passwordRegistro" minlength="6" placeholder="Mínimo 6 caracteres" required>
+
+                        <button class="boton-principal boton-completo" type="submit">Crear cuenta</button>
+                    </form>
+
+                    <p class="texto-cambio">
+                        ¿Ya tienes una cuenta?
+                        <button type="button" class="enlace" id="btnMostrarLogin">Iniciar sesión</button>
+                    </p>
+                    <p class="texto-cambio">
+                        <button type="button" class="enlace" id="btnVolverRolesRegistro">Volver</button>
+                    </p>
+                    <p class="nota-correo">Te enviaremos un correo para confirmar tu registro.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- APLICACIÓN -->
+    <div id="sistema" class="sistema oculto">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="marca marca-sidebar">
+                <div class="marca-icono">U</div>
+                <span>UniFix</span>
+            </div>
+
+            <div class="sidebar-etiqueta">MENÚ PRINCIPAL</div>
+
+            <nav class="navegacion">
+                <button class="nav-item activo" data-seccion="panelPrincipal"><span>▦</span> Dashboard</button>
+                <button class="nav-item" data-seccion="registrarIncidencia"><span>＋</span> Registrar incidencia</button>
+                <button class="nav-item" data-seccion="seccionListaIncidencias"><span>▤</span> Incidencias</button>
+                <button class="nav-item" data-seccion="seccionSeguimiento"><span>◷</span> Seguimiento</button>
+
+                <div class="sidebar-etiqueta espacio-menu solo-admin">GESTIÓN</div>
+
+                <button class="nav-item solo-admin" data-seccion="seccionUsuarios"><span>♙</span> Usuarios</button>
+                <button class="nav-item solo-admin" data-seccion="seccionReportes"><span>▥</span> Reportes</button>
+                <button class="nav-item solo-admin" data-seccion="seccionCategorias"><span>▧</span> Categorías y áreas</button>
+            </nav>
+
+            <div class="sidebar-inferior">
+                <button class="nav-item" data-seccion="seccionPerfil"><span>⚙</span> Mi perfil</button>
+                <button class="nav-item cerrar-sesion" id="btnCerrarSesion"><span>↪</span> Cerrar sesión</button>
+                <div class="sidebar-version">UniFix · Versión 1.0</div>
+            </div>
+        </aside>
+
+        <main class="contenido">
+            <header class="barra-superior">
+                <div>
+                    <button class="boton-menu-movil" id="btnMenuMovil">☰</button>
+                    <span class="ruta-superior">Plataforma / <strong id="tituloSeccion">Dashboard</strong></span>
+                </div>
+                <div class="usuario-superior">
+                    <div class="avatar" id="avatarUsuario">U</div>
+                    <div>
+                        <strong id="nombreUsuarioSuperior">Usuario</strong>
+                        <small id="rolUsuarioSuperior">Estudiante</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="contenido-interno">
+
+                <!-- DASHBOARD -->
+                <section id="panelPrincipal" class="seccion activa">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">RESUMEN GENERAL</span>
+                            <h1>Dashboard</h1>
+                            <p>Bienvenido a UniFix. Aquí puedes consultar el estado de las incidencias.</p>
+                        </div>
+                        <button class="boton-principal" data-ir="registrarIncidencia">＋ Nueva incidencia</button>
+                    </div>
+
+                    <div class="tarjetas-estadisticas">
+                        <article class="tarjeta-estadistica">
+                            <div class="estadistica-icono azul">▤</div>
+                            <span>Total de incidencias</span>
+                            <strong id="totalIncidencias">0</strong>
+                            <small>Reportes registrados</small>
+                        </article>
+                        <article class="tarjeta-estadistica">
+                            <div class="estadistica-icono naranja">◷</div>
+                            <span>Pendientes</span>
+                            <strong id="totalPendientes">0</strong>
+                            <small>Esperando atención</small>
+                        </article>
+                        <article class="tarjeta-estadistica">
+                            <div class="estadistica-icono morado">↻</div>
+                            <span>En proceso</span>
+                            <strong id="totalProceso">0</strong>
+                            <small>En atención</small>
+                        </article>
+                        <article class="tarjeta-estadistica">
+                            <div class="estadistica-icono verde">✓</div>
+                            <span>Solucionadas</span>
+                            <strong id="totalSolucionadas">0</strong>
+                            <small>Incidencias resueltas</small>
+                        </article>
+                    </div>
+
+                    <div class="panel panel-dashboard">
+                        <div class="panel-cabecera">
+                            <div>
+                                <h3>Incidencias recientes</h3>
+                                <p>Últimos reportes registrados en la plataforma.</p>
+                            </div>
+                            <button class="boton-secundario" data-ir="seccionListaIncidencias">Ver todas</button>
+                        </div>
+                        <div id="incidenciasRecientes" class="tabla-contenedor">
+                            <p class="mensaje-vacio">Cargando incidencias...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REGISTRAR INCIDENCIA -->
+                <section id="registrarIncidencia" class="seccion">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">NUEVO REPORTE</span>
+                            <h1>Registrar incidencia</h1>
+                            <p>Completa la información del problema que encontraste.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel formulario-panel">
+                        <form id="formIncidencia">
+                            <div class="campo-grupo">
+                                <label for="titulo">Título de la incidencia</label>
+                                <input type="text" id="titulo" placeholder="Ej. Proyector malogrado en el aula 204" required maxlength="120">
+                            </div>
+
+                            <div class="campos-dobles">
+                                <div class="campo-grupo">
+                                    <label for="categoria">Categoría</label>
+                                    <select id="categoria" required>
+                                        <option value="">Selecciona una categoría</option>
+                                        <option value="Infraestructura">Infraestructura</option>
+                                        <option value="Equipos tecnológicos">Equipos tecnológicos</option>
+                                        <option value="Limpieza">Limpieza</option>
+                                        <option value="Mobiliario">Mobiliario</option>
+                                    </select>
+                                </div>
+                                <div class="campo-grupo">
+                                    <label for="ubicacion">Ubicación</label>
+                                    <input type="text" id="ubicacion" placeholder="Ej. Pabellón B, aula 204" required>
+                                </div>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="descripcion">Descripción del problema</label>
+                                <textarea id="descripcion" rows="5" placeholder="Describe detalladamente la incidencia..." required></textarea>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="fotografia">Fotografía (opcional)</label>
+                                <input type="file" id="fotografia" accept="image/*">
+                                <small class="ayuda-campo">Puedes adjuntar una imagen para mostrar el problema.</small>
+                            </div>
+
+                            <div class="acciones-formulario">
+                                <button type="reset" class="boton-secundario">Limpiar</button>
+                                <button type="submit" class="boton-principal" id="btnGuardar">Enviar incidencia</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- LISTA DE INCIDENCIAS -->
+                <section id="seccionListaIncidencias" class="seccion">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">REGISTROS</span>
+                            <h1>Incidencias</h1>
+                            <p>Consulta y administra los reportes de la comunidad universitaria.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="filtros">
+                            <input type="search" id="buscarIncidencia" placeholder="Buscar por título o ubicación...">
+                            <select id="filtroEstado">
+                                <option value="">Todos los estados</option>
+                                <option value="pendiente">Pendiente</option>
+                                <option value="en proceso">En proceso</option>
+                                <option value="solucionada">Solucionada</option>
+                            </select>
+                        </div>
+                        <div id="listaIncidenciasTabla" class="tabla-contenedor">
+                            <p class="mensaje-vacio">No hay incidencias registradas aún.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEGUIMIENTO -->
+                <section id="seccionSeguimiento" class="seccion">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">HISTORIAL</span>
+                            <h1>Seguimiento</h1>
+                            <p>Revisa el avance de tus reportes enviados.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div id="listaSeguimiento" class="lista-simple">
+                            <p class="mensaje-vacio">Aún no tienes reportes en seguimiento.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- USUARIOS (ADMIN) -->
+                <section id="seccionUsuarios" class="seccion solo-admin">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">ADMINISTRACIÓN</span>
+                            <h1>Usuarios</h1>
+                            <p>Gestión de cuentas registradas en la plataforma.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div id="listaUsuariosTabla" class="tabla-contenedor">
+                            <p class="mensaje-vacio">Cargando usuarios...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REPORTES (ADMIN) -->
+                <section id="seccionReportes" class="seccion solo-admin">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">ESTADÍSTICAS</span>
+                            <h1>Reportes</h1>
+                            <p>Resumen de incidencias por categoría y estado.</p>
+                        </div>
+                        <button class="boton-secundario" onclick="window.print()">Imprimir reporte</button>
+                    </div>
+                    <div class="panel">
+                        <h3>Distribución de incidencias</h3>
+                        <div id="graficoReportes" class="grafico-barras">
+                            <p class="mensaje-vacio">No hay datos suficientes para generar el gráfico.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CATEGORÍAS Y ÁREAS (ADMIN) -->
+                <section id="seccionCategorias" class="seccion solo-admin">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">CONFIGURACIÓN</span>
+                            <h1>Categorías y áreas</h1>
+                            <p>Clasificación disponible para los reportes.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h3>Categorías activas</h3>
+                        <div class="etiquetas-lista" id="listaCategorias">
+                            <span class="etiqueta-item">Infraestructura</span>
+                            <span class="etiqueta-item">Equipos tecnológicos</span>
+                            <span class="etiqueta-item">Limpieza</span>
+                            <span class="etiqueta-item">Mobiliario</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PERFIL -->
+                <section id="seccionPerfil" class="seccion">
+                    <div class="encabezado-seccion">
+                        <div>
+                            <span class="etiqueta">CUENTA</span>
+                            <h1>Mi perfil</h1>
+                            <p>Información de tu cuenta universitaria.</p>
+                        </div>
+                    </div>
+                    <div class="panel perfil-panel">
+                        <div class="avatar avatar-grande" id="avatarPerfil">U</div>
+                        <h2 id="nombreUsuario">Usuario</h2>
+                        <span class="estado-perfil" id="rolPerfil">estudiante</span>
+
+                        <div class="perfil-datos">
+                            <div>
+                                <small>Correo electrónico</small>
+                                <strong id="correoUsuario">-</strong>
+                            </div>
+                            <div>
+                                <small>Rol en la plataforma</small>
+                                <strong id="rolUsuario">estudiante</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MENSAJE TOAST -->
+    <div id="mensajeToast" class="toast"></div>
+
+    <!-- CONEXIÓN CON JAVASCRIPT -->
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
